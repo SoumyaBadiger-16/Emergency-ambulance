@@ -28,6 +28,26 @@ export type VehicleFrame = {
 }
 export type SimulationEvent = { event_key: string; synthetic_vehicle_id: string; status: string; sim_time_s: number; details: Record<string, unknown> }
 export type Envelope<T> = { items: T[]; total: number }
+export type SystemEvent = {
+  id: number
+  event_id: string
+  run_id: string | null
+  sim_time_s: number
+  source_module: string
+  category: string
+  explanation: string
+  evidence: Record<string, unknown>
+  created_at: string
+}
+export type VisionStatus = {
+  status: string
+  reason: string
+  detector: string | null
+  detections: unknown[]
+  inference_time_ms: number | null
+  frames_per_second: number | null
+  evaluation: unknown
+}
 
 export type AssistantResponse = {
   answer: string
@@ -67,6 +87,9 @@ export const api = {
   frames: (id: string, afterSeq = -1, limit = 5000) =>
     request<Envelope<VehicleFrame>>(`/runs/${id}/frames?after_seq=${afterSeq}&limit=${limit}`),
   events: (id: string) => request<Envelope<SimulationEvent>>(`/runs/${id}/events`),
+  systemEvents: (category = 'all', limit = 200) =>
+    request<Envelope<SystemEvent>>(`/system-events?category=${encodeURIComponent(category)}&limit=${limit}`),
+  visionStatus: () => request<VisionStatus>('/vision/status'),
   createRun: (seed: number, policy: string) => request<Run>('/runs', { method: 'POST', body: JSON.stringify({ seed, policy }) }),
   createRunAsync: (seed: number, policy: string) => request<Run>('/runs/async', { method: 'POST', body: JSON.stringify({ seed, policy }) }),
   corridor: (seed: number) => request<Record<string, unknown>>('/virtual-corridor/demo', { method: 'POST', body: JSON.stringify({ seed }) }),

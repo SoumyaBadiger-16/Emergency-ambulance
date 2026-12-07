@@ -9,6 +9,7 @@ import {
   TacticalNetworkMap,
 } from './components/Visuals'
 import { useRunStream } from './useRunStream'
+import { DecisionConsole } from './components/DecisionConsole'
 import '@fontsource-variable/inter'
 import '@fontsource-variable/jetbrains-mono'
 import './styles.css'
@@ -670,6 +671,7 @@ function App() {
                 <PanelTitle title="Measured queue samples" caption="VEHICLES · VIRTUAL SECONDS" action={`${visibleSnapshots.length} samples`} />
                 <QueueChart rows={visibleSnapshots} />
               </div>
+              <DecisionConsole />
             </>
           )}
 

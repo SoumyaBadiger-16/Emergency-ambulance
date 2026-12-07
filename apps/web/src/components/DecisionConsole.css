@@ -1,0 +1,137 @@
+.decision-console {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 16px;
+}
+
+.decision-console-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+}
+
+.decision-console-header h2 {
+  margin: 0;
+  font-size: 1rem;
+}
+
+.decision-console-header p {
+  margin: 4px 0 0;
+  color: var(--muted);
+  font-size: 0.875rem;
+  line-height: 1.5;
+}
+
+.decision-count {
+  color: var(--dim);
+  font-family: 'JetBrains Mono Variable', ui-monospace, monospace;
+  font-size: 0.75rem;
+  white-space: nowrap;
+}
+
+.decision-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.decision-filters button {
+  padding: 4px 12px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--panel-2);
+  color: var(--muted);
+  font-size: 0.8125rem;
+}
+
+.decision-filters button[aria-pressed='true'] {
+  border-color: var(--cyan);
+  color: var(--cyan);
+}
+
+.decision-filters button:focus-visible {
+  outline: 2px solid var(--cyan);
+  outline-offset: 2px;
+}
+
+.decision-log {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  max-height: 320px;
+  margin: 0;
+  padding: 12px;
+  overflow-y: auto;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--panel-2);
+  font-family: 'JetBrains Mono Variable', ui-monospace, monospace;
+  font-size: 0.8125rem;
+  list-style: none;
+}
+
+.decision-event {
+  padding-left: 10px;
+  border-left: 2px solid var(--dim);
+}
+
+.decision-event.category-ai {
+  border-color: var(--amber);
+}
+
+.decision-event.category-simulation {
+  border-color: var(--cyan);
+}
+
+.decision-event.category-networking {
+  border-color: var(--green);
+}
+
+.decision-event.category-validation {
+  border-color: var(--red);
+}
+
+.decision-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+  color: var(--muted);
+  font-size: 0.75rem;
+}
+
+.decision-category {
+  color: var(--cyan);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.decision-event p {
+  margin: 4px 0;
+  color: #e7edf5;
+  line-height: 1.5;
+}
+
+.decision-event summary {
+  color: var(--muted);
+  font-size: 0.75rem;
+  cursor: pointer;
+}
+
+.decision-event pre {
+  margin: 6px 0 0;
+  overflow-x: auto;
+  color: var(--muted);
+  font-size: 0.75rem;
+}
+
+.decision-status {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.875rem;
+}
+
+.decision-status.error {
+  color: var(--red);
+}

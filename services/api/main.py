@@ -72,6 +72,30 @@ async def unexpected_error(request: Request, exc: Exception):
 @app.on_event("startup")
 def startup():
     initialize()
+    log_system_event(
+        event_id=f"api-start-{uuid.uuid4().hex[:8]}",
+        source_module="api_process",
+        category="system",
+        explanation="API process started and verified the local SQLite schema.",
+        evidence={"database": "sqlite", "engine": "synthetic", "sumo_available": False},
+    )
+
+
+VISION_UNAVAILABLE = {
+    "status": "unavailable",
+    "reason": "No licensed traffic-footage dataset or trained detector is bundled. No bounding boxes, classifications, confidence scores, or FPS are generated.",
+    "detector": None,
+    "detections": [],
+    "inference_time_ms": None,
+    "frames_per_second": None,
+    "evaluation": None,
+}
+
+
+@app.get("/api/v1/vision/status")
+def vision_status():
+    """Report the computer-vision capability honestly; no detector is bundled."""
+    return VISION_UNAVAILABLE
 
 
 def load_scenario(scenario_id: str, seed: int | None = None) -> Scenario:

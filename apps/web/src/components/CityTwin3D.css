@@ -1,0 +1,61 @@
+.twin-inspector {
+  position: absolute;
+  top: 56px;
+  right: 12px;
+  z-index: 1;
+  width: 210px;
+  padding: 12px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: rgb(7 17 30 / 0.88);
+  color: #e7edf5;
+  font-size: 0.8125rem;
+}
+
+.twin-inspector > b {
+  display: block;
+  margin-bottom: 8px;
+  color: var(--cyan);
+  font-size: 0.6875rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.twin-inspector dl {
+  display: grid;
+  gap: 6px;
+  margin: 0;
+}
+
+.twin-inspector dl > div {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.twin-inspector dt {
+  color: var(--muted);
+}
+
+.twin-inspector dd {
+  margin: 0;
+  font-family: 'JetBrains Mono Variable', ui-monospace, monospace;
+  text-align: right;
+}
+
+.twin-inspector p {
+  margin: 0;
+  color: var(--muted);
+  line-height: 1.5;
+}
+
+.city-twin-wrap .twin-snapshot-label {
+  top: 56px;
+  left: 12px;
+  right: auto;
+  max-width: calc(100% - 240px);
+}
+
+.city-twin-wrap .twin-legend {
+  bottom: 56px;
+}
