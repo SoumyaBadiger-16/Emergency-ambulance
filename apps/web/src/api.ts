@@ -41,10 +41,12 @@ export type AssistantResponse = {
   limitations: string[]
 }
 
-const base = import.meta.env.VITE_API_BASE ?? 'http://127.0.0.1:8000/api/v1'
+const base = import.meta.env.VITE_API_BASE ?? '/api/v1'
 
 export function wsBaseUrl(): string {
-  return base.replace(/^http/, 'ws')
+  if (/^https?:/.test(base)) return base.replace(/^http/, 'ws')
+  const scheme = window.location.protocol === 'https:' ? 'wss' : 'ws'
+  return `${scheme}://${window.location.host}${base}`
 }
 
 async function request<T>(path: string, init?: RequestInit): Promise<T> {
