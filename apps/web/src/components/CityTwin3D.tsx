@@ -150,7 +150,7 @@ export function CityTwin3D({ snapshot, frame, previousFrame, runId }: { snapshot
   const inspected = frameVehicles.find((vehicle) => vehicle[0] === selected)
   const fullscreen = () => document.querySelector('.city-twin-wrap')?.requestFullscreen?.()
   return <div className={`city-twin-wrap ${night ? 'night' : 'day'}`}>
-    {!fallback ? <Canvas shadows dpr={[1, 1.5]}>
+    {!fallback ? <Canvas shadows="percentage" dpr={[1, 1.5]}>
       <PerspectiveCamera makeDefault position={CAMERA_PRESETS.isometric.position} fov={42} />
       <City snapshot={snapshot} frame={frame} previousFrame={previousFrame} night={night} selected={selected} onSelect={setSelected} />
       <CameraRig view={cameraView} followTarget={followTarget} />

@@ -1,7 +1,11 @@
 import { defineConfig } from 'vite'
 
 export default defineConfig({
-  server: { port: 5173, strictPort: true },
+  server: {
+    port: 5173,
+    strictPort: true,
+    allowedHosts: ['workspace-xnbrkppm-liferoute-web-03e045904202a2b9.v0.build'],
+  },
   build: {
     rollupOptions: {
       output: {
