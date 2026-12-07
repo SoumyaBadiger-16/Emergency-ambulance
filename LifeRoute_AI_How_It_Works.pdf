@@ -1,0 +1,767 @@
+%PDF-1.4
+%‚„œ”
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [6 0 R 8 0 R 10 0 R 12 0 R 14 0 R 16 0 R 18 0 R 20 0 R 22 0 R 24 0 R 26 0 R 28 0 R] /Count 12 >>
+endobj
+3 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>
+endobj
+5 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Courier /Encoding /WinAnsiEncoding >>
+endobj
+6 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R >> >> /Contents 7 0 R >>
+endobj
+7 0 obj
+<< /Length 4504 >>
+stream
+0.027 0.067 0.110 rg
+0.0 0.0 595.0 842.0 re f
+0.100 0.820 0.870 rg
+0.0 824.0 595.0 18.0 re f
+0.200 0.830 0.640 rg
+54.0 178.0 4.0 340.0 re f
+0.930 0.970 0.980 rg
+BT /F2 28.0 Tf 1 0 0 1 78.0 652.0 Tm (LifeRoute AI: How It Actually Works) Tj ET
+0.560 0.780 0.810 rg
+BT /F1 14.0 Tf 1 0 0 1 78.0 609.0 Tm (A technical guide to the local synthetic traffic research prototype) Tj ET
+0.120 0.180 0.240 rg
+BT /F1 9.2 Tf 1 0 0 1 54.0 580.0 Tm (Prepared 6 December 2026 Scope: The code in this repository, not a proposed production design.) Tj ET
+0.900 0.960 0.960 rg
+54.0 495.5 487.0 70.0 re f
+0.090 0.680 0.670 rg
+54.0 495.5 3.0 70.0 re f
+0.100 0.270 0.320 rg
+BT /F2 8.8 Tf 1 0 0 1 66.0 548.5 Tm (Safety and evidence boundary. LifeRoute AI is a local software demonstration. It generates synthetic) Tj ET
+0.100 0.270 0.320 rg
+BT /F2 8.8 Tf 1 0 0 1 66.0 535.5 Tm (arrivals, simulates virtual queues, stores local results, and visualizes those results. It is not) Tj ET
+0.100 0.270 0.320 rg
+BT /F2 8.8 Tf 1 0 0 1 66.0 522.5 Tm (connected to roads, cameras, dispatch, MQTT, or real signal controllers. No real-world travel or) Tj ET
+0.100 0.270 0.320 rg
+BT /F2 8.8 Tf 1 0 0 1 66.0 509.5 Tm (safety claim follows from its output.) Tj ET
+0.560 0.780 0.810 rg
+BT /F1 14.0 Tf 1 0 0 1 78.0 485.5 Tm (1. What the application does) Tj ET
+0.120 0.180 0.240 rg
+BT /F1 9.2 Tf 1 0 0 1 54.0 456.5 Tm (LifeRoute AI has two independent synthetic simulation paths. The single-junction engine creates) Tj ET
+0.120 0.180 0.240 rg
+BT /F1 9.2 Tf 1 0 0 1 54.0 443.0 Tm (reproducible vehicle arrivals and compares two signal policies. The three-junction corridor engine) Tj ET
+0.120 0.180 0.240 rg
+BT /F1 9.2 Tf 1 0 0 1 54.0 429.5 Tm (simulates an emergency vehicle traveling between three virtual junctions, validates phase transitions,) Tj ET
+0.120 0.180 0.240 rg
+BT /F1 9.2 Tf 1 0 0 1 54.0 416.0 Tm (and measures the trade-off to other traffic. FastAPI exposes these capabilities to a React browser) Tj ET
+0.120 0.180 0.240 rg
+BT /F1 9.2 Tf 1 0 0 1 54.0 402.5 Tm (application. SQLite persists runs, snapshots, and corridor events.) Tj ET
+0.120 0.180 0.240 rg
+BT /F1 9.2 Tf 1 0 0 1 54.0 383.0 Tm (The browser has a Three.js digital twin, experiment and forecast views, emergency analytics, and a) Tj ET
+0.120 0.180 0.240 rg
+BT /F1 9.2 Tf 1 0 0 1 54.0 369.5 Tm (read-only evidence assistant. The visual scene is not a separate traffic engine: it reads stored) Tj ET
+0.120 0.180 0.240 rg
+BT /F1 9.2 Tf 1 0 0 1 54.0 356.0 Tm (simulation snapshots. Its buildings and streets are synthetic context. The current single-junction API) Tj ET
+0.120 0.180 0.240 rg
+BT /F1 9.2 Tf 1 0 0 1 54.0 342.5 Tm (gives the renderer time, phase, total queue count, and mean wait. It does not give the renderer) Tj ET
+0.120 0.180 0.240 rg
+BT /F1 9.2 Tf 1 0 0 1 54.0 329.0 Tm (individual vehicle positions or identities. Vehicle-shaped markers therefore encode queue magnitude;) Tj ET
+0.120 0.180 0.240 rg
+BT /F1 9.2 Tf 1 0 0 1 54.0 315.5 Tm (they do not move as individually simulated vehicles.) Tj ET
+0.940 0.960 0.970 rg
+54.0 170.8 487.0 128.2 re f
+0.100 0.220 0.290 rg
+BT /F3 7.3 Tf 1 0 0 1 64.0 282.0 Tm (Scenario JSON + seed) Tj ET
+0.100 0.220 0.290 rg
+BT /F3 7.3 Tf 1 0 0 1 64.0 271.8 Tm (?) Tj ET
+0.100 0.220 0.290 rg
+BT /F3 7.3 Tf 1 0 0 1 64.0 261.6 Tm (?) Tj ET
+0.100 0.220 0.290 rg
+BT /F3 7.3 Tf 1 0 0 1 64.0 251.4 Tm (Python synthetic simulator ??> metrics + timestamped snapshots) Tj ET
+0.100 0.220 0.290 rg
+BT /F3 7.3 Tf 1 0 0 1 64.0 241.2 Tm (? ?) Tj ET
+0.100 0.220 0.290 rg
+BT /F3 7.3 Tf 1 0 0 1 64.0 231.0 Tm (???????????????? FastAPI ??????????) Tj ET
+0.100 0.220 0.290 rg
+BT /F3 7.3 Tf 1 0 0 1 64.0 220.8 Tm (?) Tj ET
+0.100 0.220 0.290 rg
+BT /F3 7.3 Tf 1 0 0 1 64.0 210.6 Tm (SQLite run records) Tj ET
+0.100 0.220 0.290 rg
+BT /F3 7.3 Tf 1 0 0 1 64.0 200.4 Tm (? HTTP / WebSocket) Tj ET
+0.100 0.220 0.290 rg
+BT /F3 7.3 Tf 1 0 0 1 64.0 190.2 Tm (?) Tj ET
+0.100 0.220 0.290 rg
+BT /F3 7.3 Tf 1 0 0 1 64.0 180.0 Tm (React + Three.js UI) Tj ET
+0.560 0.780 0.810 rg
+BT /F1 14.0 Tf 1 0 0 1 78.0 159.8 Tm (2. Run it locally) Tj ET
+0.120 0.180 0.240 rg
+BT /F1 9.2 Tf 1 0 0 1 54.0 130.8 Tm (Requirements: Python 3.11 or newer, Node.js 20 or newer, and npm. The repository's README is the source) Tj ET
+0.120 0.180 0.240 rg
+BT /F1 9.2 Tf 1 0 0 1 54.0 117.3 Tm (of truth for exact dependency installation.) Tj ET
+0.140 0.250 0.310 rg
+BT /F1 9.2 Tf 1 0 0 1 63.0 97.8 Tm (* From the repository root, install the Python dependencies and run the API:) Tj ET
+
+endstream
+endobj
+8 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R >> >> /Contents 9 0 R >>
+endobj
+9 0 obj
+<< /Length 1574 >>
+stream
+0.080 0.720 0.780 rg
+0.0 833.0 595.0 9.0 re f
+0.280 0.500 0.590 rg
+BT /F2 8.0 Tf 1 0 0 1 54.0 808.0 Tm (LIFEROUTE AI  /  HOW IT ACTUALLY WORKS) Tj ET
+0.800 0.850 0.870 rg
+54.0 39.0 487.0 0.6 re f
+0.400 0.480 0.540 rg
+BT /F1 7.4 Tf 1 0 0 1 54.0 25.0 Tm (Local synthetic research prototype  |  6 December 2026) Tj ET
+0.120 0.180 0.240 rg
+BT /F1 9.2 Tf 1 0 0 1 54.0 778.0 Tm (powershell python -m pip install -r requirements.txt python -m uvicorn services.api.main:app --host) Tj ET
+0.120 0.180 0.240 rg
+BT /F1 9.2 Tf 1 0 0 1 54.0 764.5 Tm (127.0.0.1 --port 8000) Tj ET
+0.140 0.250 0.310 rg
+BT /F1 9.2 Tf 1 0 0 1 63.0 745.0 Tm (* In a second terminal, install the locked browser dependencies and run Vite:) Tj ET
+0.120 0.180 0.240 rg
+BT /F1 9.2 Tf 1 0 0 1 54.0 729.5 Tm (powershell cd "apps/web" npm ci npm run dev) Tj ET
+0.140 0.250 0.310 rg
+BT /F1 9.2 Tf 1 0 0 1 63.0 710.0 Tm (* Open http://127.0.0.1:5173. FastAPI's interactive endpoint documentation is at) Tj ET
+0.140 0.250 0.310 rg
+BT /F1 9.2 Tf 1 0 0 1 63.0 696.5 Tm (http://127.0.0.1:8000/docs.) Tj ET
+0.120 0.180 0.240 rg
+BT /F1 9.2 Tf 1 0 0 1 54.0 681.0 Tm (The UI calls http://127.0.0.1:8000/api/v1 by default. VITE_API_BASE can override that URL at build) Tj ET
+0.120 0.180 0.240 rg
+BT /F1 9.2 Tf 1 0 0 1 54.0 667.5 Tm (time. The API binds to loopback in the documented command. SQLite defaults to data/liferoute.sqlite3;) Tj ET
+0.120 0.180 0.240 rg
+BT /F1 9.2 Tf 1 0 0 1 54.0 654.0 Tm (LIFEROUTE_DB can select another local database path.) Tj ET
+0.40 0.49 0.55 rg BT /F1 7.5 Tf 1 0 0 1 528.0 25 Tm (Page 2) Tj ET
+
+endstream
+endobj
+10 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R >> >> /Contents 11 0 R >>
+endobj
+11 0 obj
+<< /Length 5820 >>
+stream
+0.080 0.720 0.780 rg
+0.0 833.0 595.0 9.0 re f
+0.280 0.500 0.590 rg
+BT /F2 8.0 Tf 1 0 0 1 54.0 808.0 Tm (LIFEROUTE AI  /  HOW IT ACTUALLY WORKS) Tj ET
+0.800 0.850 0.870 rg
+54.0 39.0 487.0 0.6 re f
+0.400 0.480 0.540 rg
+BT /F1 7.4 Tf 1 0 0 1 54.0 25.0 Tm (Local synthetic research prototype  |  6 December 2026) Tj ET
+0.040 0.360 0.430 rg
+BT /F2 19.0 Tf 1 0 0 1 54.0 778.0 Tm (3. Single-junction simulation) Tj ET
+0.120 0.310 0.380 rg
+BT /F2 10.5 Tf 1 0 0 1 54.0 746.0 Tm (Inputs and repeatability) Tj ET
+0.120 0.180 0.240 rg
+BT /F1 9.2 Tf 1 0 0 1 54.0 731.0 Tm (The default configuration is scenarios/single_junction.json: an 1,800 virtual-second run, 18 arrivals) Tj ET
+0.120 0.180 0.240 rg
+BT /F1 9.2 Tf 1 0 0 1 54.0 717.5 Tm (per minute, 30 seconds green, 30 seconds red, 2.5-second service headway, and seed 17. The API accepts) Tj ET
+0.120 0.180 0.240 rg
+BT /F1 9.2 Tf 1 0 0 1 54.0 704.0 Tm (a seed and one of two policies: fixed_time or rule_adaptive. Pydantic validation rejects other policies) Tj ET
+0.120 0.180 0.240 rg
+BT /F1 9.2 Tf 1 0 0 1 54.0 690.5 Tm (and invalid seeds.) Tj ET
+0.120 0.180 0.240 rg
+BT /F1 9.2 Tf 1 0 0 1 54.0 671.0 Tm (The simulator initializes Python's deterministic random.Random with the scenario seed. It generates) Tj ET
+0.120 0.180 0.240 rg
+BT /F1 9.2 Tf 1 0 0 1 54.0 657.5 Tm (inter-arrival gaps from an exponential distribution at the configured rate. Each arrival enters one) Tj ET
+0.120 0.180 0.240 rg
+BT /F1 9.2 Tf 1 0 0 1 54.0 644.0 Tm (FIFO queue and receives an ID such as SYN-000123. Each simulation step represents one virtual second.) Tj ET
+0.120 0.180 0.240 rg
+BT /F1 9.2 Tf 1 0 0 1 54.0 630.5 Tm (The queue is not a street network and there are no turning movements or competing approaches in this) Tj ET
+0.120 0.180 0.240 rg
+BT /F1 9.2 Tf 1 0 0 1 54.0 617.0 Tm (engine.) Tj ET
+0.120 0.310 0.380 rg
+BT /F2 10.5 Tf 1 0 0 1 54.0 595.5 Tm (Policy behavior) Tj ET
+0.140 0.250 0.310 rg
+BT /F1 9.2 Tf 1 0 0 1 63.0 580.5 Tm (- Fixed-time: the phase is green for the configured green duration and red for the configured red) Tj ET
+0.140 0.250 0.310 rg
+BT /F1 9.2 Tf 1 0 0 1 63.0 567.0 Tm (duration, repeating on a fixed cycle. A queued vehicle is served during green when its next service) Tj ET
+0.140 0.250 0.310 rg
+BT /F1 9.2 Tf 1 0 0 1 63.0 553.5 Tm (time permits.) Tj ET
+0.140 0.250 0.310 rg
+BT /F1 9.2 Tf 1 0 0 1 63.0 538.0 Tm (- Queue-responsive rule: a deterministic heuristic alternates green and red. When starting a green) Tj ET
+0.140 0.250 0.310 rg
+BT /F1 9.2 Tf 1 0 0 1 63.0 524.5 Tm (phase, it adds up to 15 seconds based on one quarter of the current queue size. This is a hand-written) Tj ET
+0.140 0.250 0.310 rg
+BT /F1 9.2 Tf 1 0 0 1 63.0 511.0 Tm (rule, not a trained model, not reinforcement learning, and not a recommended real signal timing.) Tj ET
+0.120 0.180 0.240 rg
+BT /F1 9.2 Tf 1 0 0 1 54.0 495.5 Tm (Vehicles are served FIFO. The service headway sets the minimum virtual time between departures. A) Tj ET
+0.120 0.180 0.240 rg
+BT /F1 9.2 Tf 1 0 0 1 54.0 482.0 Tm (vehicle's wait is departure time minus its generated arrival time. Vehicles still queued at the end) Tj ET
+0.120 0.180 0.240 rg
+BT /F1 9.2 Tf 1 0 0 1 54.0 468.5 Tm (have no completed-vehicle wait record.) Tj ET
+0.120 0.310 0.380 rg
+BT /F2 10.5 Tf 1 0 0 1 54.0 447.0 Tm (Snapshots and metrics) Tj ET
+0.120 0.180 0.240 rg
+BT /F1 9.2 Tf 1 0 0 1 54.0 432.0 Tm (The engine emits one snapshot each virtual second. Each contains simulation time, phase, queue count,) Tj ET
+0.120 0.180 0.240 rg
+BT /F1 9.2 Tf 1 0 0 1 54.0 418.5 Tm (and mean elapsed wait among vehicles still waiting. The run summary reports completed-vehicle count,) Tj ET
+0.120 0.180 0.240 rg
+BT /F1 9.2 Tf 1 0 0 1 54.0 405.0 Tm (mean and maximum completed-vehicle wait, mean and maximum queue, and the number of per-second queue) Tj ET
+0.120 0.180 0.240 rg
+BT /F1 9.2 Tf 1 0 0 1 54.0 391.5 Tm (samples. A null mean wait means no vehicle completed.) Tj ET
+0.120 0.180 0.240 rg
+BT /F1 9.2 Tf 1 0 0 1 54.0 372.0 Tm (POST /api/v1/runs performs the simulation synchronously, writes its run record and all snapshots, and) Tj ET
+0.120 0.180 0.240 rg
+BT /F1 9.2 Tf 1 0 0 1 54.0 358.5 Tm (returns the run. POST /api/v1/runs/async creates a queued record, then an in-process worker marks it) Tj ET
+0.120 0.180 0.240 rg
+BT /F1 9.2 Tf 1 0 0 1 54.0 345.0 Tm (running, computes the deterministic result, writes snapshots in batches, broadcasts those batches, and) Tj ET
+0.120 0.180 0.240 rg
+BT /F1 9.2 Tf 1 0 0 1 54.0 331.5 Tm (marks the run completed. "Async" here refers to the local API worker and streaming experience; it is) Tj ET
+0.120 0.180 0.240 rg
+BT /F1 9.2 Tf 1 0 0 1 54.0 318.0 Tm (not a distributed job queue.) Tj ET
+0.120 0.310 0.380 rg
+BT /F2 10.5 Tf 1 0 0 1 54.0 296.5 Tm (Recorded benchmark in this checkout) Tj ET
+0.120 0.180 0.240 rg
+BT /F1 9.2 Tf 1 0 0 1 54.0 281.5 Tm (docs/benchmark-synthetic.md records five paired seed experiments \(101, 202, 303, 404, 505\), each with) Tj ET
+0.120 0.180 0.240 rg
+BT /F1 9.2 Tf 1 0 0 1 54.0 268.0 Tm (both policies on the same configured synthetic scenario. Across those runs, fixed-time mean wait was) Tj ET
+0.120 0.180 0.240 rg
+BT /F1 9.2 Tf 1 0 0 1 54.0 254.5 Tm (385.612 seconds and the queue-responsive rule mean wait was 312.871 seconds. The mean paired) Tj ET
+0.120 0.180 0.240 rg
+BT /F1 9.2 Tf 1 0 0 1 54.0 241.0 Tm (fixed-minus-rule difference was 72.740 seconds \(sample standard deviation 9.670 seconds\). These are) Tj ET
+0.120 0.180 0.240 rg
+BT /F1 9.2 Tf 1 0 0 1 54.0 227.5 Tm (measured outputs of this one-queue simulator and these seeds only. They do not prove broad policy) Tj ET
+0.120 0.180 0.240 rg
+BT /F1 9.2 Tf 1 0 0 1 54.0 214.0 Tm (superiority, traffic safety, or real-world improvement.) Tj ET
+0.40 0.49 0.55 rg BT /F1 7.5 Tf 1 0 0 1 528.0 25 Tm (Page 3) Tj ET
+
+endstream
+endobj
+12 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R >> >> /Contents 13 0 R >>
+endobj
+13 0 obj
+<< /Length 4142 >>
+stream
+0.080 0.720 0.780 rg
+0.0 833.0 595.0 9.0 re f
+0.280 0.500 0.590 rg
+BT /F2 8.0 Tf 1 0 0 1 54.0 808.0 Tm (LIFEROUTE AI  /  HOW IT ACTUALLY WORKS) Tj ET
+0.800 0.850 0.870 rg
+54.0 39.0 487.0 0.6 re f
+0.400 0.480 0.540 rg
+BT /F1 7.4 Tf 1 0 0 1 54.0 25.0 Tm (Local synthetic research prototype  |  6 December 2026) Tj ET
+0.040 0.360 0.430 rg
+BT /F2 19.0 Tf 1 0 0 1 54.0 778.0 Tm (4. Three-junction emergency corridor) Tj ET
+0.120 0.180 0.240 rg
+BT /F1 9.2 Tf 1 0 0 1 54.0 748.0 Tm (This is separate from the single-junction engine. Its default JSON scenario lasts 900 virtual seconds,) Tj ET
+0.120 0.180 0.240 rg
+BT /F1 9.2 Tf 1 0 0 1 54.0 734.5 Tm (has three main-road junctions and three cross-street queues, uses 24-second links, and spawns a virtual) Tj ET
+0.120 0.180 0.240 rg
+BT /F1 9.2 Tf 1 0 0 1 54.0 721.0 Tm (ambulance at second 180. Generated demand and the synthetic emergency vehicle are local to the model.) Tj ET
+0.120 0.180 0.240 rg
+BT /F1 9.2 Tf 1 0 0 1 54.0 707.5 Tm (The synthetic ID is SYN-AMB-001.) Tj ET
+0.120 0.180 0.240 rg
+BT /F1 9.2 Tf 1 0 0 1 54.0 688.0 Tm (Ordinary main-road vehicles that pass J1 or J2 enter a virtual link and arrive at the next junction) Tj ET
+0.120 0.180 0.240 rg
+BT /F1 9.2 Tf 1 0 0 1 54.0 674.5 Tm (after the configured link time. Each junction has a virtual main phase and cross-street phase with) Tj ET
+0.120 0.180 0.240 rg
+BT /F1 9.2 Tf 1 0 0 1 54.0 661.0 Tm (yellow clearance between green phases. A safety validator is called before a proposed phase is) Tj ET
+0.120 0.180 0.240 rg
+BT /F1 9.2 Tf 1 0 0 1 54.0 647.5 Tm (accepted. It enforces allowed phase ordering, minimum green, yellow clearance, and maximum priority) Tj ET
+0.120 0.180 0.240 rg
+BT /F1 9.2 Tf 1 0 0 1 54.0 634.0 Tm (hold. The validator is a software rule in this simulator; it is not a safety certification.) Tj ET
+0.120 0.180 0.240 rg
+BT /F1 9.2 Tf 1 0 0 1 54.0 614.5 Tm (The emergency event state machine accepts ordered transitions such as requested, validated, active,) Tj ET
+0.120 0.180 0.240 rg
+BT /F1 9.2 Tf 1 0 0 1 54.0 601.0 Tm (completed, expired, or fallback. It rejects repeated or out-of-order sequence numbers, expires stale) Tj ET
+0.120 0.180 0.240 rg
+BT /F1 9.2 Tf 1 0 0 1 54.0 587.5 Tm (events, and rejects illegal transitions. A corridor comparison reruns the same scenario/seed once) Tj ET
+0.120 0.180 0.240 rg
+BT /F1 9.2 Tf 1 0 0 1 54.0 574.0 Tm (without priority and once with priority, then reports emergency journey time and cross-street waiting) Tj ET
+0.120 0.180 0.240 rg
+BT /F1 9.2 Tf 1 0 0 1 54.0 560.5 Tm (trade-offs. The reliability harness injects local duplicate, stale, out-of-order, illegal-transition,) Tj ET
+0.120 0.180 0.240 rg
+BT /F1 9.2 Tf 1 0 0 1 54.0 547.0 Tm (phase-validation, and simulated broker-drop cases. The broker-drop scenario is a code path simulation;) Tj ET
+0.120 0.180 0.240 rg
+BT /F1 9.2 Tf 1 0 0 1 54.0 533.5 Tm (no live broker is contacted.) Tj ET
+0.120 0.180 0.240 rg
+BT /F1 9.2 Tf 1 0 0 1 54.0 514.0 Tm (The API persists the coordinated-priority run snapshots and its event history. The page shows the) Tj ET
+0.120 0.180 0.240 rg
+BT /F1 9.2 Tf 1 0 0 1 54.0 500.5 Tm (no-priority and priority counterfactual metrics returned from that same corridor call. It does not) Tj ET
+0.120 0.180 0.240 rg
+BT /F1 9.2 Tf 1 0 0 1 54.0 487.0 Tm (actuate any external signal.) Tj ET
+0.120 0.180 0.240 rg
+BT /F1 9.2 Tf 1 0 0 1 54.0 467.5 Tm (The corridor API also appends explicit expired and fallback records at the configured scenario duration) Tj ET
+0.120 0.180 0.240 rg
+BT /F1 9.2 Tf 1 0 0 1 54.0 454.0 Tm (to represent stale-event and recovery demonstrations. They are injected evidence for separate) Tj ET
+0.120 0.180 0.240 rg
+BT /F1 9.2 Tf 1 0 0 1 54.0 440.5 Tm (validation cases; they are not additional transitions on the successful ambulance trajectory. The) Tj ET
+0.120 0.180 0.240 rg
+BT /F1 9.2 Tf 1 0 0 1 54.0 427.0 Tm (returned reliability checks are computed by a local fault-injection harness, not from a live messaging) Tj ET
+0.120 0.180 0.240 rg
+BT /F1 9.2 Tf 1 0 0 1 54.0 413.5 Tm (service.) Tj ET
+0.40 0.49 0.55 rg BT /F1 7.5 Tf 1 0 0 1 528.0 25 Tm (Page 4) Tj ET
+
+endstream
+endobj
+14 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R >> >> /Contents 15 0 R >>
+endobj
+15 0 obj
+<< /Length 4396 >>
+stream
+0.080 0.720 0.780 rg
+0.0 833.0 595.0 9.0 re f
+0.280 0.500 0.590 rg
+BT /F2 8.0 Tf 1 0 0 1 54.0 808.0 Tm (LIFEROUTE AI  /  HOW IT ACTUALLY WORKS) Tj ET
+0.800 0.850 0.870 rg
+54.0 39.0 487.0 0.6 re f
+0.400 0.480 0.540 rg
+BT /F1 7.4 Tf 1 0 0 1 54.0 25.0 Tm (Local synthetic research prototype  |  6 December 2026) Tj ET
+0.040 0.360 0.430 rg
+BT /F2 19.0 Tf 1 0 0 1 54.0 778.0 Tm (5. API and persistence) Tj ET
+0.120 0.180 0.240 rg
+BT /F1 9.2 Tf 1 0 0 1 54.0 748.0 Tm (The FastAPI application is in services/api/main.py. Routes are prefixed with /api/v1.) Tj ET
+0.880 0.940 0.950 rg
+54.0 723.5 487.0 18.0 re f
+0.040 0.280 0.340 rg
+BT /F2 8.2 Tf 1 0 0 1 54.0 728.5 Tm (Endpoint | What it does) Tj ET
+0.170 0.240 0.290 rg
+BT /F1 8.2 Tf 1 0 0 1 54.0 715.5 Tm (`GET /health` | Reports local API, SQLite, synthetic engine, and WebSocket availability.) Tj ET
+0.170 0.240 0.290 rg
+BT /F1 8.2 Tf 1 0 0 1 54.0 702.5 Tm (`GET /scenarios` | Lists checked-in scenario JSON configurations.) Tj ET
+0.170 0.240 0.290 rg
+BT /F1 8.2 Tf 1 0 0 1 54.0 689.5 Tm (`POST /runs` | Creates and stores a completed single-junction run.) Tj ET
+0.170 0.240 0.290 rg
+BT /F1 8.2 Tf 1 0 0 1 54.0 676.5 Tm (`POST /runs/async` | Queues a local run and streams its snapshots.) Tj ET
+0.170 0.240 0.290 rg
+BT /F1 8.2 Tf 1 0 0 1 54.0 663.5 Tm (`GET /runs` and `GET /runs/{id}` | Lists or retrieves persisted run metadata and metrics.) Tj ET
+0.170 0.240 0.290 rg
+BT /F1 8.2 Tf 1 0 0 1 54.0 650.5 Tm (`GET /runs/{id}/snapshots` | Reads snapshots with page limit/offset or `after_seq` keyset cursor.) Tj ET
+0.170 0.240 0.290 rg
+BT /F1 8.2 Tf 1 0 0 1 54.0 637.5 Tm (`GET /runs/{id}/snapshots.csv` | Downloads recorded snapshot columns as CSV.) Tj ET
+0.170 0.240 0.290 rg
+BT /F1 8.2 Tf 1 0 0 1 54.0 624.5 Tm (`GET /comparisons` | Pairs completed baseline runs only when scenario and seed match.) Tj ET
+0.170 0.240 0.290 rg
+BT /F1 8.2 Tf 1 0 0 1 54.0 611.5 Tm (`GET /runs/{id}/events` | Reads persisted synthetic corridor state events.) Tj ET
+0.170 0.240 0.290 rg
+BT /F1 8.2 Tf 1 0 0 1 54.0 598.5 Tm (`POST /virtual-corridor/demo` | Runs the local corridor counterfactual and reliability checks.) Tj ET
+0.170 0.240 0.290 rg
+BT /F1 8.2 Tf 1 0 0 1 54.0 585.5 Tm (`POST /reliability/harness` | Runs local fault-injection checks.) Tj ET
+0.170 0.240 0.290 rg
+BT /F1 8.2 Tf 1 0 0 1 54.0 572.5 Tm (`GET /forecasts/{id}` | Returns persistence forecast and optionally within-run evaluation.) Tj ET
+0.170 0.240 0.290 rg
+BT /F1 8.2 Tf 1 0 0 1 54.0 559.5 Tm (`GET /assistant/index`, `POST /assistant/reindex` | Inspect or rebuild the local documentation/run index.) Tj ET
+0.170 0.240 0.290 rg
+BT /F1 8.2 Tf 1 0 0 1 54.0 546.5 Tm (`POST /assistant/query` | Ask the deterministic evidence assistant a read-only question.) Tj ET
+0.170 0.240 0.290 rg
+BT /F1 8.2 Tf 1 0 0 1 54.0 533.5 Tm (`WS /ws/runs/{id}` | Streams persisted/live snapshot batches with sequence resynchronization and replay.) Tj ET
+0.120 0.180 0.240 rg
+BT /F1 9.2 Tf 1 0 0 1 54.0 520.5 Tm (services/api/db.py initializes SQLite tables for runs, snapshots, emergency events, and document) Tj ET
+0.120 0.180 0.240 rg
+BT /F1 9.2 Tf 1 0 0 1 54.0 507.0 Tm (chunks. Snapshot sequence numbers are unique per run. Emergency event keys are unique per run,) Tj ET
+0.120 0.180 0.240 rg
+BT /F1 9.2 Tf 1 0 0 1 54.0 493.5 Tm (preventing duplicate persistence. SQLite is the local store; a PostgreSQL migration path is not) Tj ET
+0.120 0.180 0.240 rg
+BT /F1 9.2 Tf 1 0 0 1 54.0 480.0 Tm (present. The database and artifacts are local project data.) Tj ET
+0.120 0.180 0.240 rg
+BT /F1 9.2 Tf 1 0 0 1 54.0 460.5 Tm (For a WebSocket run, the browser connects with the latest received sequence. The API first sends any) Tj ET
+0.120 0.180 0.240 rg
+BT /F1 9.2 Tf 1 0 0 1 54.0 447.0 Tm (already persisted snapshots after that sequence, then listens for new batches. The React hook) Tj ET
+0.120 0.180 0.240 rg
+BT /F1 9.2 Tf 1 0 0 1 54.0 433.5 Tm (deduplicates batches, detects sequence gaps, asks the snapshot endpoint to resynchronize, and) Tj ET
+0.120 0.180 0.240 rg
+BT /F1 9.2 Tf 1 0 0 1 54.0 420.0 Tm (reconnects with exponential backoff. Recorded replay sends smaller batches with a delay adjusted by the) Tj ET
+0.120 0.180 0.240 rg
+BT /F1 9.2 Tf 1 0 0 1 54.0 406.5 Tm (selected replay speed. Pause and resume controls are not implemented.) Tj ET
+0.40 0.49 0.55 rg BT /F1 7.5 Tf 1 0 0 1 528.0 25 Tm (Page 5) Tj ET
+
+endstream
+endobj
+16 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R >> >> /Contents 17 0 R >>
+endobj
+17 0 obj
+<< /Length 2679 >>
+stream
+0.080 0.720 0.780 rg
+0.0 833.0 595.0 9.0 re f
+0.280 0.500 0.590 rg
+BT /F2 8.0 Tf 1 0 0 1 54.0 808.0 Tm (LIFEROUTE AI  /  HOW IT ACTUALLY WORKS) Tj ET
+0.800 0.850 0.870 rg
+54.0 39.0 487.0 0.6 re f
+0.400 0.480 0.540 rg
+BT /F1 7.4 Tf 1 0 0 1 54.0 25.0 Tm (Local synthetic research prototype  |  6 December 2026) Tj ET
+0.040 0.360 0.430 rg
+BT /F2 19.0 Tf 1 0 0 1 54.0 778.0 Tm (6. What the 3D view represents) Tj ET
+0.120 0.180 0.240 rg
+BT /F1 9.2 Tf 1 0 0 1 54.0 748.0 Tm (apps/web/src/components/CityTwin3D.tsx renders a procedural city with React Three Fiber, Three.js, and) Tj ET
+0.120 0.180 0.240 rg
+BT /F1 9.2 Tf 1 0 0 1 54.0 734.5 Tm (Drei. It provides isometric, top-down, and street-level camera presets, orbit/zoom/pan through) Tj ET
+0.120 0.180 0.240 rg
+BT /F1 9.2 Tf 1 0 0 1 54.0 721.0 Tm (OrbitControls, a day/night theme, fullscreen, and a lightweight WebGL availability fallback. The) Tj ET
+0.120 0.180 0.240 rg
+BT /F1 9.2 Tf 1 0 0 1 54.0 707.5 Tm (component is lazy-loaded so other pages do not load the full 3D dependency stack.) Tj ET
+0.120 0.180 0.240 rg
+BT /F1 9.2 Tf 1 0 0 1 54.0 688.0 Tm (On the digital twin page, the selected run's chosen snapshot supplies the visible simulation time,) Tj ET
+0.120 0.180 0.240 rg
+BT /F1 9.2 Tf 1 0 0 1 54.0 674.5 Tm (signal phase, and queue count. Signal color changes with the phase; a bounded number of count markers) Tj ET
+0.120 0.180 0.240 rg
+BT /F1 9.2 Tf 1 0 0 1 54.0 661.0 Tm (depicts the aggregate queue. Their layout is illustrative and does not correspond to roads or vehicle) Tj ET
+0.120 0.180 0.240 rg
+BT /F1 9.2 Tf 1 0 0 1 54.0 647.5 Tm (positions in the simulation. Roads/buildings are generated visual context, not GIS. There is no) Tj ET
+0.120 0.180 0.240 rg
+BT /F1 9.2 Tf 1 0 0 1 54.0 634.0 Tm (ambulance-follow camera because the snapshot data does not contain an ambulance position or trajectory.) Tj ET
+0.120 0.180 0.240 rg
+BT /F1 9.2 Tf 1 0 0 1 54.0 620.5 Tm (The backend also does not currently stream an ambulance journey into this single-junction scene.) Tj ET
+0.120 0.180 0.240 rg
+BT /F1 9.2 Tf 1 0 0 1 54.0 601.0 Tm (The scene deliberately does not animate invented traffic that could imply motion inconsistent with) Tj ET
+0.120 0.180 0.240 rg
+BT /F1 9.2 Tf 1 0 0 1 54.0 587.5 Tm (simulator output. WebGL rendering has higher device and download costs than the original SVG scene; the) Tj ET
+0.120 0.180 0.240 rg
+BT /F1 9.2 Tf 1 0 0 1 54.0 574.0 Tm (app lazy-loads it and caps pixel ratio and queue-marker count. No external GLB models or maps are) Tj ET
+0.120 0.180 0.240 rg
+BT /F1 9.2 Tf 1 0 0 1 54.0 560.5 Tm (downloaded.) Tj ET
+0.40 0.49 0.55 rg BT /F1 7.5 Tf 1 0 0 1 528.0 25 Tm (Page 6) Tj ET
+
+endstream
+endobj
+18 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R >> >> /Contents 19 0 R >>
+endobj
+19 0 obj
+<< /Length 3988 >>
+stream
+0.080 0.720 0.780 rg
+0.0 833.0 595.0 9.0 re f
+0.280 0.500 0.590 rg
+BT /F2 8.0 Tf 1 0 0 1 54.0 808.0 Tm (LIFEROUTE AI  /  HOW IT ACTUALLY WORKS) Tj ET
+0.800 0.850 0.870 rg
+54.0 39.0 487.0 0.6 re f
+0.400 0.480 0.540 rg
+BT /F1 7.4 Tf 1 0 0 1 54.0 25.0 Tm (Local synthetic research prototype  |  6 December 2026) Tj ET
+0.040 0.360 0.430 rg
+BT /F2 19.0 Tf 1 0 0 1 54.0 778.0 Tm (7. Experiments, forecasts, and evidence assistant) Tj ET
+0.120 0.310 0.380 rg
+BT /F2 10.5 Tf 1 0 0 1 54.0 746.0 Tm (Fair comparisons) Tj ET
+0.120 0.180 0.240 rg
+BT /F1 9.2 Tf 1 0 0 1 54.0 731.0 Tm (The single-junction comparisons page groups completed runs by scenario and seed. A policy pair is shown) Tj ET
+0.120 0.180 0.240 rg
+BT /F1 9.2 Tf 1 0 0 1 54.0 717.5 Tm (only when both fixed_time and rule_adaptive results exist in that group. This holds generated demand) Tj ET
+0.120 0.180 0.240 rg
+BT /F1 9.2 Tf 1 0 0 1 54.0 704.0 Tm (constant because the RNG starts from the same seed. Missing policy runs remain unpaired. Differences) Tj ET
+0.120 0.180 0.240 rg
+BT /F1 9.2 Tf 1 0 0 1 54.0 690.5 Tm (can be positive or negative; both are meaningful outcomes.) Tj ET
+0.120 0.310 0.380 rg
+BT /F2 10.5 Tf 1 0 0 1 54.0 669.0 Tm (Forecast evaluation) Tj ET
+0.120 0.180 0.240 rg
+BT /F1 9.2 Tf 1 0 0 1 54.0 654.0 Tm (The forecast endpoint includes a persistence baseline that repeats the last queue value. With) Tj ET
+0.120 0.180 0.240 rg
+BT /F1 9.2 Tf 1 0 0 1 54.0 640.5 Tm (evaluation enabled, it forms samples from three queue lags and a target horizon_s steps ahead, then) Tj ET
+0.120 0.180 0.240 rg
+BT /F1 9.2 Tf 1 0 0 1 54.0 627.0 Tm (splits samples chronologically 70/30. It fits a small HistGradientBoostingRegressor and compares) Tj ET
+0.120 0.180 0.240 rg
+BT /F1 9.2 Tf 1 0 0 1 54.0 613.5 Tm (MAE/RMSE against persistence on the test tail. This is an evaluation within one stored run's time) Tj ET
+0.120 0.180 0.240 rg
+BT /F1 9.2 Tf 1 0 0 1 54.0 600.0 Tm (series, not a held-out scenario or external traffic benchmark. Without evaluation, the forecast itself) Tj ET
+0.120 0.180 0.240 rg
+BT /F1 9.2 Tf 1 0 0 1 54.0 586.5 Tm (is a baseline projection and carries no computed error claim.) Tj ET
+0.120 0.310 0.380 rg
+BT /F2 10.5 Tf 1 0 0 1 54.0 565.0 Tm (Read-only copilot) Tj ET
+0.120 0.180 0.240 rg
+BT /F1 9.2 Tf 1 0 0 1 54.0 550.0 Tm (The assistant is local and deterministic; it does not call an external LLM. services/api/copilot/rag.py) Tj ET
+0.120 0.180 0.240 rg
+BT /F1 9.2 Tf 1 0 0 1 54.0 536.5 Tm (chunks local Markdown, scenario JSON, and recent run summaries; builds sparse SQLite FTS5 BM25 results) Tj ET
+0.120 0.180 0.240 rg
+BT /F1 9.2 Tf 1 0 0 1 54.0 523.0 Tm (and dense TF-IDF cosine results; then fuses ranked lists with Reciprocal Rank Fusion. The graph in) Tj ET
+0.120 0.180 0.240 rg
+BT /F1 9.2 Tf 1 0 0 1 54.0 509.5 Tm (graph.py classifies the question, retrieves evidence, calls allowlisted Pydantic-validated tools,) Tj ET
+0.120 0.180 0.240 rg
+BT /F1 9.2 Tf 1 0 0 1 54.0 496.0 Tm (drafts a response, and verifies numbers and citations. It blocks detected prompt injection and abstains) Tj ET
+0.120 0.180 0.240 rg
+BT /F1 9.2 Tf 1 0 0 1 54.0 482.5 Tm (when evidence is insufficient. Its tools can read metrics, compare matched runs, read event history,) Tj ET
+0.120 0.180 0.240 rg
+BT /F1 9.2 Tf 1 0 0 1 54.0 469.0 Tm (and search indexed docs. There are no write/control tools, so a question cannot command the signal) Tj ET
+0.120 0.180 0.240 rg
+BT /F1 9.2 Tf 1 0 0 1 54.0 455.5 Tm (engine.) Tj ET
+0.120 0.180 0.240 rg
+BT /F1 9.2 Tf 1 0 0 1 54.0 436.0 Tm (The workflow may use the installed LangGraph library; code includes a deterministic fallback state) Tj ET
+0.120 0.180 0.240 rg
+BT /F1 9.2 Tf 1 0 0 1 54.0 422.5 Tm (machine if graph construction is unavailable. The checked-in system has no hosted LLM, local LLM) Tj ET
+0.120 0.180 0.240 rg
+BT /F1 9.2 Tf 1 0 0 1 54.0 409.0 Tm (server, image model, or camera detector.) Tj ET
+0.40 0.49 0.55 rg BT /F1 7.5 Tf 1 0 0 1 528.0 25 Tm (Page 7) Tj ET
+
+endstream
+endobj
+20 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R >> >> /Contents 21 0 R >>
+endobj
+21 0 obj
+<< /Length 2414 >>
+stream
+0.080 0.720 0.780 rg
+0.0 833.0 595.0 9.0 re f
+0.280 0.500 0.590 rg
+BT /F2 8.0 Tf 1 0 0 1 54.0 808.0 Tm (LIFEROUTE AI  /  HOW IT ACTUALLY WORKS) Tj ET
+0.800 0.850 0.870 rg
+54.0 39.0 487.0 0.6 re f
+0.400 0.480 0.540 rg
+BT /F1 7.4 Tf 1 0 0 1 54.0 25.0 Tm (Local synthetic research prototype  |  6 December 2026) Tj ET
+0.040 0.360 0.430 rg
+BT /F2 19.0 Tf 1 0 0 1 54.0 778.0 Tm (8. UI guide) Tj ET
+0.140 0.250 0.310 rg
+BT /F1 9.2 Tf 1 0 0 1 63.0 748.0 Tm (- Overview: selected stored run, summary measurements, queue chart, run registry, and API health.) Tj ET
+0.140 0.250 0.310 rg
+BT /F1 9.2 Tf 1 0 0 1 63.0 732.5 Tm (- Digital Twin: select policy/seed, run or stream the simulator, inspect the 3D city, change) Tj ET
+0.140 0.250 0.310 rg
+BT /F1 9.2 Tf 1 0 0 1 63.0 719.0 Tm (view/theme, replay a stored run, and scrub received snapshots. Pause/resume is not supported.) Tj ET
+0.140 0.250 0.310 rg
+BT /F1 9.2 Tf 1 0 0 1 63.0 703.5 Tm (- Emergency Analytics: execute the separate three-junction corridor comparison and inspect its) Tj ET
+0.140 0.250 0.310 rg
+BT /F1 9.2 Tf 1 0 0 1 63.0 690.0 Tm (persisted synthetic event history and measured trade-offs.) Tj ET
+0.140 0.250 0.310 rg
+BT /F1 9.2 Tf 1 0 0 1 63.0 674.5 Tm (- Model Lab / vision gate: reports that no licensed footage or trained detector is loaded. It must not) Tj ET
+0.140 0.250 0.310 rg
+BT /F1 9.2 Tf 1 0 0 1 63.0 661.0 Tm (be read as displaying detection results.) Tj ET
+0.140 0.250 0.310 rg
+BT /F1 9.2 Tf 1 0 0 1 63.0 645.5 Tm (- Traffic Forecasts: view the persistence forecast and optionally compare it with within-run) Tj ET
+0.140 0.250 0.310 rg
+BT /F1 9.2 Tf 1 0 0 1 63.0 632.0 Tm (chronological evaluation.) Tj ET
+0.140 0.250 0.310 rg
+BT /F1 9.2 Tf 1 0 0 1 63.0 616.5 Tm (- AI Copilot: ask evidence-based questions about indexed project docs and local stored experiments.) Tj ET
+0.140 0.250 0.310 rg
+BT /F1 9.2 Tf 1 0 0 1 63.0 603.0 Tm (Responses include source/run citations or abstain.) Tj ET
+0.140 0.250 0.310 rg
+BT /F1 9.2 Tf 1 0 0 1 63.0 587.5 Tm (- System Reliability: run local fault injection and inspect the checks; it does not test a live broker) Tj ET
+0.140 0.250 0.310 rg
+BT /F1 9.2 Tf 1 0 0 1 63.0 574.0 Tm (or production network.) Tj ET
+0.140 0.250 0.310 rg
+BT /F1 9.2 Tf 1 0 0 1 63.0 558.5 Tm (- Experiments: inspect stored runs and matched-seed comparisons.) Tj ET
+0.40 0.49 0.55 rg BT /F1 7.5 Tf 1 0 0 1 528.0 25 Tm (Page 8) Tj ET
+
+endstream
+endobj
+22 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R >> >> /Contents 23 0 R >>
+endobj
+23 0 obj
+<< /Length 2183 >>
+stream
+0.080 0.720 0.780 rg
+0.0 833.0 595.0 9.0 re f
+0.280 0.500 0.590 rg
+BT /F2 8.0 Tf 1 0 0 1 54.0 808.0 Tm (LIFEROUTE AI  /  HOW IT ACTUALLY WORKS) Tj ET
+0.800 0.850 0.870 rg
+54.0 39.0 487.0 0.6 re f
+0.400 0.480 0.540 rg
+BT /F1 7.4 Tf 1 0 0 1 54.0 25.0 Tm (Local synthetic research prototype  |  6 December 2026) Tj ET
+0.040 0.360 0.430 rg
+BT /F2 19.0 Tf 1 0 0 1 54.0 778.0 Tm (9. Reproduce and verify) Tj ET
+0.120 0.180 0.240 rg
+BT /F1 9.2 Tf 1 0 0 1 54.0 748.0 Tm (From the repository root:) Tj ET
+0.940 0.960 0.970 rg
+54.0 705.3 487.0 26.2 re f
+0.100 0.220 0.290 rg
+BT /F3 7.3 Tf 1 0 0 1 64.0 714.5 Tm (python -m unittest discover -s tests -v) Tj ET
+0.120 0.180 0.240 rg
+BT /F1 9.2 Tf 1 0 0 1 54.0 694.3 Tm (Build the frontend from apps/web:) Tj ET
+0.940 0.960 0.970 rg
+54.0 641.4 487.0 36.4 re f
+0.100 0.220 0.290 rg
+BT /F3 7.3 Tf 1 0 0 1 64.0 660.8 Tm (npm ci) Tj ET
+0.100 0.220 0.290 rg
+BT /F3 7.3 Tf 1 0 0 1 64.0 650.6 Tm (npm run build) Tj ET
+0.120 0.180 0.240 rg
+BT /F1 9.2 Tf 1 0 0 1 54.0 630.4 Tm (Run the standalone single-junction artifact generator:) Tj ET
+0.940 0.960 0.970 rg
+54.0 577.5 487.0 36.4 re f
+0.100 0.220 0.290 rg
+BT /F3 7.3 Tf 1 0 0 1 64.0 596.9 Tm (python -m services.simulation.liferoute_sim.single_junction --scenario) Tj ET
+0.100 0.220 0.290 rg
+BT /F3 7.3 Tf 1 0 0 1 64.0 586.7 Tm (scenarios/single_junction.json --out artifacts/demo-run) Tj ET
+0.120 0.180 0.240 rg
+BT /F1 9.2 Tf 1 0 0 1 54.0 566.5 Tm (Run the five-seed paired baseline benchmark:) Tj ET
+0.940 0.960 0.970 rg
+54.0 523.8 487.0 26.2 re f
+0.100 0.220 0.290 rg
+BT /F3 7.3 Tf 1 0 0 1 64.0 533.0 Tm (python -m experiments.run_synthetic_benchmark) Tj ET
+0.120 0.180 0.240 rg
+BT /F1 9.2 Tf 1 0 0 1 54.0 512.8 Tm (The repository's existing tests cover deterministic simulation, corridor checks, API persistence and) Tj ET
+0.120 0.180 0.240 rg
+BT /F1 9.2 Tf 1 0 0 1 54.0 499.3 Tm (pagination, comparisons, forecast evaluation, assistant citation/abstention, and WebSocket behavior.) Tj ET
+0.120 0.180 0.240 rg
+BT /F1 9.2 Tf 1 0 0 1 54.0 485.8 Tm (The current checkout does not have a dedicated React component-testing suite.) Tj ET
+0.40 0.49 0.55 rg BT /F1 7.5 Tf 1 0 0 1 528.0 25 Tm (Page 9) Tj ET
+
+endstream
+endobj
+24 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R >> >> /Contents 25 0 R >>
+endobj
+25 0 obj
+<< /Length 2021 >>
+stream
+0.080 0.720 0.780 rg
+0.0 833.0 595.0 9.0 re f
+0.280 0.500 0.590 rg
+BT /F2 8.0 Tf 1 0 0 1 54.0 808.0 Tm (LIFEROUTE AI  /  HOW IT ACTUALLY WORKS) Tj ET
+0.800 0.850 0.870 rg
+54.0 39.0 487.0 0.6 re f
+0.400 0.480 0.540 rg
+BT /F1 7.4 Tf 1 0 0 1 54.0 25.0 Tm (Local synthetic research prototype  |  6 December 2026) Tj ET
+0.040 0.360 0.430 rg
+BT /F2 19.0 Tf 1 0 0 1 54.0 778.0 Tm (10. What it does not do) Tj ET
+0.140 0.250 0.310 rg
+BT /F1 9.2 Tf 1 0 0 1 63.0 748.0 Tm (- It does not run SUMO or SUMO-RL, train DQN/PPO, or learn signal policies.) Tj ET
+0.140 0.250 0.310 rg
+BT /F1 9.2 Tf 1 0 0 1 63.0 732.5 Tm (- It does not connect to live traffic, traffic cameras, GPS, emergency dispatch, MQTT, or physical) Tj ET
+0.140 0.250 0.310 rg
+BT /F1 9.2 Tf 1 0 0 1 63.0 719.0 Tm (signal controllers.) Tj ET
+0.140 0.250 0.310 rg
+BT /F1 9.2 Tf 1 0 0 1 63.0 703.5 Tm (- It does not provide per-vehicle positions to the 3D scene, so there is no faithful vehicle animation) Tj ET
+0.140 0.250 0.310 rg
+BT /F1 9.2 Tf 1 0 0 1 63.0 690.0 Tm (or ambulance-follow view.) Tj ET
+0.140 0.250 0.310 rg
+BT /F1 9.2 Tf 1 0 0 1 63.0 674.5 Tm (- It does not contain a licensed vision set, detector weights, CV bounding boxes, or detection) Tj ET
+0.140 0.250 0.310 rg
+BT /F1 9.2 Tf 1 0 0 1 63.0 661.0 Tm (performance metrics.) Tj ET
+0.140 0.250 0.310 rg
+BT /F1 9.2 Tf 1 0 0 1 63.0 645.5 Tm (- It does not pause/resume a running simulation. Replay and scrubbing apply to stored snapshots.) Tj ET
+0.140 0.250 0.310 rg
+BT /F1 9.2 Tf 1 0 0 1 63.0 630.0 Tm (- It does not use PostgreSQL/pgvector, a hosted LLM, a production job queue, or a deployed monitoring) Tj ET
+0.140 0.250 0.310 rg
+BT /F1 9.2 Tf 1 0 0 1 63.0 616.5 Tm (stack.) Tj ET
+0.140 0.250 0.310 rg
+BT /F1 9.2 Tf 1 0 0 1 63.0 601.0 Tm (- It does not establish that the queue-responsive heuristic is safe or superior outside the recorded) Tj ET
+0.140 0.250 0.310 rg
+BT /F1 9.2 Tf 1 0 0 1 63.0 587.5 Tm (synthetic scenarios.) Tj ET
+0.40 0.49 0.55 rg BT /F1 7.5 Tf 1 0 0 1 528.0 25 Tm (Page 10) Tj ET
+
+endstream
+endobj
+26 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R >> >> /Contents 27 0 R >>
+endobj
+27 0 obj
+<< /Length 2410 >>
+stream
+0.080 0.720 0.780 rg
+0.0 833.0 595.0 9.0 re f
+0.280 0.500 0.590 rg
+BT /F2 8.0 Tf 1 0 0 1 54.0 808.0 Tm (LIFEROUTE AI  /  HOW IT ACTUALLY WORKS) Tj ET
+0.800 0.850 0.870 rg
+54.0 39.0 487.0 0.6 re f
+0.400 0.480 0.540 rg
+BT /F1 7.4 Tf 1 0 0 1 54.0 25.0 Tm (Local synthetic research prototype  |  6 December 2026) Tj ET
+0.040 0.360 0.430 rg
+BT /F2 19.0 Tf 1 0 0 1 54.0 778.0 Tm (11. Code map) Tj ET
+0.880 0.940 0.950 rg
+54.0 743.0 487.0 18.0 re f
+0.040 0.280 0.340 rg
+BT /F2 8.2 Tf 1 0 0 1 54.0 748.0 Tm (Path | Responsibility) Tj ET
+0.170 0.240 0.290 rg
+BT /F1 8.2 Tf 1 0 0 1 54.0 735.0 Tm (`services/simulation/liferoute_sim/single_junction.py` | Seeded one-queue simulator and summary metrics.) Tj ET
+0.170 0.240 0.290 rg
+BT /F1 8.2 Tf 1 0 0 1 54.0 722.0 Tm (`services/simulation/liferoute_sim/corridor.py` | Three-junction model, safety validator, emergency state machine,) Tj ET
+0.170 0.240 0.290 rg
+BT /F1 8.2 Tf 1 0 0 1 54.0 711.0 Tm (counterfactual, local fault harness.) Tj ET
+0.170 0.240 0.290 rg
+BT /F1 8.2 Tf 1 0 0 1 54.0 698.0 Tm (`services/api/main.py` | HTTP/WebSocket routes and orchestration.) Tj ET
+0.170 0.240 0.290 rg
+BT /F1 8.2 Tf 1 0 0 1 54.0 685.0 Tm (`services/api/db.py` | SQLite schema and connection lifecycle.) Tj ET
+0.170 0.240 0.290 rg
+BT /F1 8.2 Tf 1 0 0 1 54.0 672.0 Tm (`services/api/stream.py` | Async local worker and snapshot broadcaster.) Tj ET
+0.170 0.240 0.290 rg
+BT /F1 8.2 Tf 1 0 0 1 54.0 659.0 Tm (`services/api/copilot/` | Local hybrid retrieval, read-only tools, workflow and evidence checks.) Tj ET
+0.170 0.240 0.290 rg
+BT /F1 8.2 Tf 1 0 0 1 54.0 646.0 Tm (`apps/web/src/api.ts` | Typed browser API calls.) Tj ET
+0.170 0.240 0.290 rg
+BT /F1 8.2 Tf 1 0 0 1 54.0 633.0 Tm (`apps/web/src/useRunStream.ts` | WebSocket reconnect, de-duplication, gap resync and replay.) Tj ET
+0.170 0.240 0.290 rg
+BT /F1 8.2 Tf 1 0 0 1 54.0 620.0 Tm (`apps/web/src/components/CityTwin3D.tsx` | Lazy-loaded 3D visualization.) Tj ET
+0.170 0.240 0.290 rg
+BT /F1 8.2 Tf 1 0 0 1 54.0 607.0 Tm (`apps/web/src/main.tsx` | Pages and user interaction flow.) Tj ET
+0.170 0.240 0.290 rg
+BT /F1 8.2 Tf 1 0 0 1 54.0 594.0 Tm (`scenarios/*.json` | Reproducible synthetic demand configuration.) Tj ET
+0.170 0.240 0.290 rg
+BT /F1 8.2 Tf 1 0 0 1 54.0 581.0 Tm (`tests/` | Python simulator, API, corridor, assistant, and stream tests.) Tj ET
+0.40 0.49 0.55 rg BT /F1 7.5 Tf 1 0 0 1 528.0 25 Tm (Page 11) Tj ET
+
+endstream
+endobj
+28 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R >> >> /Contents 29 0 R >>
+endobj
+29 0 obj
+<< /Length 1793 >>
+stream
+0.080 0.720 0.780 rg
+0.0 833.0 595.0 9.0 re f
+0.280 0.500 0.590 rg
+BT /F2 8.0 Tf 1 0 0 1 54.0 808.0 Tm (LIFEROUTE AI  /  HOW IT ACTUALLY WORKS) Tj ET
+0.800 0.850 0.870 rg
+54.0 39.0 487.0 0.6 re f
+0.400 0.480 0.540 rg
+BT /F1 7.4 Tf 1 0 0 1 54.0 25.0 Tm (Local synthetic research prototype  |  6 December 2026) Tj ET
+0.040 0.360 0.430 rg
+BT /F2 19.0 Tf 1 0 0 1 54.0 778.0 Tm (12. Glossary) Tj ET
+0.140 0.250 0.310 rg
+BT /F1 9.2 Tf 1 0 0 1 63.0 748.0 Tm (- Virtual time: simulation seconds; unrelated to wall-clock travel time.) Tj ET
+0.140 0.250 0.310 rg
+BT /F1 9.2 Tf 1 0 0 1 63.0 732.5 Tm (- Seed: deterministic random generator input used to reproduce synthetic arrivals.) Tj ET
+0.140 0.250 0.310 rg
+BT /F1 9.2 Tf 1 0 0 1 63.0 717.0 Tm (- Snapshot: one recorded state sample at one virtual second.) Tj ET
+0.140 0.250 0.310 rg
+BT /F1 9.2 Tf 1 0 0 1 63.0 701.5 Tm (- Paired comparison: policy runs with the same scenario and seed.) Tj ET
+0.140 0.250 0.310 rg
+BT /F1 9.2 Tf 1 0 0 1 63.0 686.0 Tm (- Persistence forecast: predicts a future queue by repeating the last observed value.) Tj ET
+0.140 0.250 0.310 rg
+BT /F1 9.2 Tf 1 0 0 1 63.0 670.5 Tm (- Safety validator: local corridor rule gate that rejects disallowed phase transitions.) Tj ET
+0.140 0.250 0.310 rg
+BT /F1 9.2 Tf 1 0 0 1 63.0 655.0 Tm (- Evidence assistant: deterministic read-only workflow that grounds answers in indexed local records) Tj ET
+0.140 0.250 0.310 rg
+BT /F1 9.2 Tf 1 0 0 1 63.0 641.5 Tm (and documentation.) Tj ET
+0.140 0.250 0.310 rg
+BT /F1 9.2 Tf 1 0 0 1 63.0 626.0 Tm (- Synthetic: generated by this software for a repeatable demonstration; not captured from real) Tj ET
+0.140 0.250 0.310 rg
+BT /F1 9.2 Tf 1 0 0 1 63.0 612.5 Tm (streets.) Tj ET
+0.40 0.49 0.55 rg BT /F1 7.5 Tf 1 0 0 1 528.0 25 Tm (Page 12) Tj ET
+
+endstream
+endobj
+xref
+0 30
+0000000000 65535 f 
+0000000015 00000 n 
+0000000064 00000 n 
+0000000198 00000 n 
+0000000295 00000 n 
+0000000397 00000 n 
+0000000492 00000 n 
+0000000638 00000 n 
+0000005194 00000 n 
+0000005340 00000 n 
+0000006966 00000 n 
+0000007114 00000 n 
+0000012987 00000 n 
+0000013135 00000 n 
+0000017330 00000 n 
+0000017478 00000 n 
+0000021927 00000 n 
+0000022075 00000 n 
+0000024807 00000 n 
+0000024955 00000 n 
+0000028996 00000 n 
+0000029144 00000 n 
+0000031611 00000 n 
+0000031759 00000 n 
+0000033995 00000 n 
+0000034143 00000 n 
+0000036217 00000 n 
+0000036365 00000 n 
+0000038828 00000 n 
+0000038976 00000 n 
+trailer
+<< /Size 30 /Root 1 0 R /Info << /Title (LifeRoute AI - How It Actually Works) /Author (LifeRoute AI project guide) >> >>
+startxref
+40822
+%%EOF

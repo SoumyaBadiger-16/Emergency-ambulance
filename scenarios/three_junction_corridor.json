@@ -1,0 +1,16 @@
+{
+  "name": "synthetic-three-junction-corridor",
+  "label": "DEMO: synthetic 3-junction corridor",
+  "duration_s": 900,
+  "main_arrival_rate_per_minute": 16.0,
+  "cross_arrival_rate_per_minute": 10.0,
+  "green_s": 25,
+  "yellow_s": 3,
+  "red_s": 22,
+  "min_green_s": 10,
+  "max_priority_hold_s": 35,
+  "service_headway_s": 2.2,
+  "link_travel_s": 24,
+  "emergency_spawn_s": 180,
+  "seed": 17
+}
