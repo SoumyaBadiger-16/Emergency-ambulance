@@ -3,10 +3,14 @@
 from __future__ import annotations
 
 import asyncio
+import importlib.util
 import json
+import logging
 import math
+import os
 import sqlite3
 import statistics
+import time
 import uuid
 from datetime import datetime, timezone
 from pathlib import Path
@@ -18,7 +22,7 @@ from fastapi.responses import JSONResponse, Response
 
 from services.api.copilot.graph import run_copilot
 from services.api.copilot.rag import ensure_indexed, index_stats, rebuild_index
-from services.api.db import db, initialize
+from services.api.db import db, initialize, log_system_event
 from services.api.schemas import AssistantQuery, EmergencyDemo, RunCreate
 from services.api.stream import execute_run_background, stream_hub
 from services.simulation.liferoute_sim.corridor import (
@@ -28,12 +32,24 @@ from services.simulation.liferoute_sim.corridor import (
 )
 from services.simulation.liferoute_sim.single_junction import Scenario, simulate, summarize
 
+logging.basicConfig(
+    level=os.getenv("LOG_LEVEL", "INFO").upper(),
+    format='{"time":"%(asctime)s","level":"%(levelname)s","logger":"%(name)s","message":"%(message)s"}',
+)
+logger = logging.getLogger("liferoute.api")
+PROCESS_STARTED_AT = time.monotonic()
+
 ROOT = Path(__file__).resolve().parents[2]
 SCENARIO_DIR = ROOT / "scenarios"
-app = FastAPI(title="LifeRoute AI API", version="0.2.0", description="Local-only API for synthetic virtual traffic experiments.")
+CORS_ORIGINS = [
+    origin.strip()
+    for origin in os.getenv("CORS_ORIGINS", "http://localhost:5173,http://127.0.0.1:5173").split(",")
+    if origin.strip()
+]
+app = FastAPI(title="LifeRoute AI API", version="0.3.0", description="Local-only API for synthetic virtual traffic experiments.")
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["http://localhost:5173", "http://127.0.0.1:5173"],
+    allow_origins=CORS_ORIGINS,
     allow_credentials=False,
     allow_methods=["GET", "POST"],
     allow_headers=["Content-Type", "X-Request-ID"],
@@ -120,6 +136,15 @@ def create_run(body: RunCreate):
             [(run_id, frame["sim_time_s"], frame["sim_time_s"], json.dumps(frame["payload"], separators=(",", ":")))
              for frame in frames],
         )
+    log_system_event(
+        event_id=f"sim-{run_id[:8]}",
+        source_module="single_junction_sim",
+        category="simulation",
+        explanation=f"Completed {body.policy} run on {body.scenario_id} (seed {body.seed}, mean wait {metrics['mean_vehicle_wait_s']} s).",
+        run_id=run_id,
+        sim_time_s=float(scenario.duration_s),
+        evidence={"seed": body.seed, "policy": body.policy, **metrics},
+    )
     return {"id": run_id, "scenario_id": body.scenario_id, "policy": body.policy, "seed": body.seed,
             "status": "completed", "created_at": created_at, "config": config, "metrics": metrics}
 
@@ -426,6 +451,24 @@ def corridor_demo(body: EmergencyDemo):
             duplicate_suppressed = True
 
     checks = harness["checks"]
+    log_system_event(
+        event_id=f"corridor-{run_id[:8]}",
+        source_module="corridor_sim",
+        category="simulation",
+        explanation=f"Completed 3-junction corridor counterfactual (priority travel {priority_data['emergency_travel_time_s']} s, saved {comparison['tradeoff']['emergency_time_saved_s']} s).",
+        run_id=run_id,
+        sim_time_s=float(corridor_scenario.duration_s),
+        evidence={"priority_travel_s": priority_data["emergency_travel_time_s"], "saved_s": comparison["tradeoff"]["emergency_time_saved_s"], "validator_rejections": priority_data["validator_rejections_count"]},
+    )
+    log_system_event(
+        event_id=f"validator-{run_id[:8]}",
+        source_module="safety_validator",
+        category="validation",
+        explanation=f"SafetyValidator enforced min_green and yellow clearance with {priority_data['validator_rejections_count']} bounded rejections.",
+        run_id=run_id,
+        sim_time_s=float(corridor_scenario.duration_s),
+        evidence={"validator_rejections": priority_data["validator_rejections_count"]},
+    )
     return {
         "run_id": run_id,
         "label": "DEMO: 3-junction virtual corridor; safety-validated priority",
@@ -454,7 +497,17 @@ def corridor_demo(body: EmergencyDemo):
 def reliability_harness_endpoint(body: EmergencyDemo):
     """Run the local fault-injection harness across all 6 messaging & safety checks."""
     corridor_scenario = load_corridor_scenario(body.seed)
-    return run_reliability_harness(corridor_scenario)
+    result = run_reliability_harness(corridor_scenario)
+    passed_count = sum(1 for v in result["checks"].values() if v)
+    log_system_event(
+        event_id=f"harness-{body.seed}-{passed_count}",
+        source_module="reliability_harness",
+        category="networking",
+        explanation=f"Executed local fault-injection harness for seed {body.seed}: {passed_count}/{len(result['checks'])} checks passed.",
+        sim_time_s=0.0,
+        evidence={"seed": body.seed, "passed": passed_count, "total": len(result["checks"]), **result["checks"]},
+    )
+    return result
 
 
 @app.get("/api/v1/forecasts/{run_id}")
@@ -494,7 +547,101 @@ def forecast(run_id: str, horizon_s: int = Query(60, ge=1, le=600), evaluate: bo
                                     "train_count": len(train), "test_count": len(test),
                                     "persistence": errors(baseline_predictions), "hist_gradient_boosting": errors(tree_predictions)}
             result["note"] = "Evaluation uses only this run's chronological queue series; it is not a held-out scenario benchmark."
+            log_system_event(
+                event_id=f"forecast-{run_id[:8]}-{horizon_s}",
+                source_module="forecast_engine",
+                category="AI",
+                explanation=f"Evaluated {horizon_s}s horizon on run {run_id[:8]}: Persistence MAE {result['evaluation']['persistence']['mae']} vs HistGradientBoosting MAE {result['evaluation']['hist_gradient_boosting']['mae']}.",
+                run_id=run_id,
+                sim_time_s=float(last["sim_time_s"]),
+                evidence={"horizon_s": horizon_s, **result["evaluation"]["persistence"], "hgb_mae": result["evaluation"]["hist_gradient_boosting"]["mae"], "hgb_rmse": result["evaluation"]["hist_gradient_boosting"]["rmse"]},
+            )
     return result
+
+
+@app.get("/api/v1/system-events")
+def list_system_events(
+    category: str | None = Query(None),
+    run_id: str | None = Query(None),
+    limit: int = Query(100, ge=1, le=500),
+):
+    """Return actual persisted chronological backend events without manufactured logs."""
+    clauses: list[str] = []
+    values: list[Any] = []
+    if category and category.lower() != "all":
+        clauses.append("category=?")
+        values.append(category)
+    if run_id:
+        clauses.append("run_id=?")
+        values.append(run_id)
+    where = f"WHERE {' AND '.join(clauses)}" if clauses else ""
+    values.append(limit)
+    with db() as conn:
+        rows = conn.execute(
+            f"SELECT id, event_id, run_id, sim_time_s, source_module, category, explanation, evidence_json, created_at "
+            f"FROM system_events {where} ORDER BY id DESC LIMIT ?",
+            values,
+        ).fetchall()
+    return {
+        "items": [
+            {
+                "id": r["id"],
+                "event_id": r["event_id"],
+                "run_id": r["run_id"],
+                "sim_time_s": r["sim_time_s"],
+                "source_module": r["source_module"],
+                "category": r["category"],
+                "explanation": r["explanation"],
+                "evidence": json.loads(r["evidence_json"]),
+                "created_at": r["created_at"],
+            }
+            for r in rows
+        ],
+        "total": len(rows),
+    }
+
+
+@app.get("/api/v1/vision/status")
+def vision_status():
+    """Report actual offline CV runtime availability without fabricating detections."""
+    onnx_ready = importlib.util.find_spec("onnxruntime") is not None
+    return {
+        "model_status": "unavailable",
+        "onnxruntime_installed": onnx_ready,
+        "trained_weights_present": False,
+        "licensed_dataset_present": False,
+        "supported_upload_formats": ["image/png", "image/jpeg", "image/webp", "video/mp4", "video/webm"],
+        "metrics": {
+            "mAP_50": None,
+            "precision": None,
+            "recall": None,
+            "inference_ms": None,
+            "fps": None,
+        },
+        "note": "No trained ONNX/YOLO detector weights or licensed traffic footage are present in this repository. Local uploads inspect media metadata only.",
+    }
+
+
+@app.get("/api/v1/metrics/runtime")
+def runtime_metrics():
+    """Local observability counters from SQLite and process uptime."""
+    with db() as conn:
+        runs_count = conn.execute("SELECT count(*) FROM runs").fetchone()[0]
+        snapshots_count = conn.execute("SELECT count(*) FROM snapshots").fetchone()[0]
+        frames_count = conn.execute("SELECT count(*) FROM vehicle_frames").fetchone()[0]
+        events_count = conn.execute("SELECT count(*) FROM system_events").fetchone()[0]
+        chunks_count = conn.execute("SELECT count(*) FROM doc_chunks").fetchone()[0]
+    return {
+        "uptime_s": round(time.monotonic() - PROCESS_STARTED_AT, 2),
+        "database": "sqlite",
+        "counts": {
+            "runs": int(runs_count),
+            "snapshots": int(snapshots_count),
+            "vehicle_frames": int(frames_count),
+            "system_events": int(events_count),
+            "doc_chunks": int(chunks_count),
+        },
+    }
 
 
 @app.get("/api/v1/assistant/index")
@@ -506,10 +653,26 @@ def assistant_index_status():
 @app.post("/api/v1/assistant/reindex")
 def assistant_reindex():
     result = rebuild_index()
+    log_system_event(
+        event_id=f"reindex-{result['indexed_chunks']}",
+        source_module="hybrid_rag_indexer",
+        category="AI",
+        explanation=f"Rebuilt hybrid FTS5 + TF-IDF index across {result['indexed_chunks']} chunks.",
+        evidence=result,
+    )
     return {**result, **index_stats()}
 
 
 @app.post("/api/v1/assistant/query")
 def assistant_query(body: AssistantQuery):
     """Hybrid-RAG + LangGraph grounded assistant with numeric and citation verification."""
-    return run_copilot(body.question, body.run_id)
+    response = run_copilot(body.question, body.run_id)
+    log_system_event(
+        event_id=f"copilot-{uuid.uuid4().hex[:8]}",
+        source_module="langgraph_copilot",
+        category="AI",
+        explanation=f"Copilot executed {' -> '.join(response['workflow_trace'])} (injection_detected={response['injection_detected']}).",
+        run_id=body.run_id,
+        evidence={"verified_numbers": response["verified_numbers"], "injection_detected": response["injection_detected"]},
+    )
+    return response

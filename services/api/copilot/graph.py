@@ -9,10 +9,12 @@ from services.api.copilot.tools import (
     CompareRunsArgs,
     GetEventHistoryArgs,
     GetMetricsArgs,
+    GetSystemEventsArgs,
     SearchDocsArgs,
     compare_runs,
     get_event_history,
     get_metrics,
+    get_system_events,
     search_docs,
 )
 
@@ -100,15 +102,19 @@ def _classify(state: CopilotState) -> CopilotState:
     inj = detect_prompt_injection(state["question"])
     trace = [*state["workflow_trace"], "classify"]
 
-    if inj and not any(k in q for k in ("queue", "wait", "compare", "best", "seed", "scenario", "corridor", "fallback", "reliability", "sumo", "validator", "rag")):
+    if inj and not any(k in q for k in ("queue", "wait", "compare", "best", "seed", "scenario", "corridor", "fallback", "reliability", "sumo", "validator", "rag", "decision", "report", "ambulance")):
         intent = "out_of_scope"
     elif "best" in q or "compare" in q:
         intent = "compare"
-    elif "fallback" in q or "reliability" in q or "corridor" in q or "broker" in q:
+    elif "report" in q or "performance report" in q:
+        intent = "report"
+    elif "decision" in q or "latest" in q or "event" in q:
+        intent = "latest_decision"
+    elif "fallback" in q or "reliability" in q or "corridor" in q or "broker" in q or "ambulance" in q or "failure" in q:
         intent = "corridor_reliability"
     elif "queue" in q:
         intent = "queue"
-    elif any(k in q for k in ("run", "mean", "wait", "seed", "scenario", "metric")):
+    elif any(k in q for k in ("run", "mean", "wait", "seed", "scenario", "metric", "explain", "simulation")):
         intent = "metrics"
     elif any(k in q for k in ("sumo", "validator", "safety", "rag", "hybrid", "policy", "architecture", "limitation", "forecast", "websocket", "corridor", "how", "why")):
         intent = "docs"
@@ -141,11 +147,19 @@ def _call_tool(state: CopilotState) -> CopilotState:
             results["single_run_only"] = True
         else:
             results = compare_runs(CompareRunsArgs())
+    elif intent == "latest_decision":
+        results = get_metrics(GetMetricsArgs(run_id=run_id))
+        results["system_events"] = get_system_events(GetSystemEventsArgs(run_id=run_id, limit=5))
+    elif intent == "report":
+        results = get_metrics(GetMetricsArgs(run_id=run_id))
+        results["comparison"] = compare_runs(CompareRunsArgs())
+        results["system_events"] = get_system_events(GetSystemEventsArgs(limit=5))
     else:
         metrics_data = get_metrics(GetMetricsArgs(run_id=run_id))
         results.update(metrics_data)
         if intent == "corridor_reliability" and metrics_data["runs"]:
             results["event_history"] = get_event_history(GetEventHistoryArgs(run_id=metrics_data["runs"][0]["id"]))
+            results["system_events"] = get_system_events(GetSystemEventsArgs(run_id=metrics_data["runs"][0]["id"], limit=5))
     return {
         **state,
         "tool_results": results,
@@ -161,7 +175,7 @@ def _draft_answer(state: CopilotState) -> CopilotState:
     attempts = state["attempts"] + 1
     trace = [*state["workflow_trace"], "draft"]
 
-    if intent in {"compare", "queue", "metrics", "corridor_reliability"} and not runs:
+    if intent in {"compare", "queue", "metrics", "corridor_reliability", "report"} and not runs:
         return {
             **state,
             "attempts": attempts,
@@ -176,6 +190,40 @@ def _draft_answer(state: CopilotState) -> CopilotState:
         {"chunk_id": c["chunk_id"], "source": c["source"], "section": c["section"], "rrf_score": c["rrf_score"]}
         for c in chunks[:2]
     ]
+
+    if intent == "latest_decision":
+        sys_events = results.get("system_events", {}).get("events", [])
+        if not sys_events:
+            return {
+                **state,
+                "attempts": attempts,
+                "draft": "No recorded AI, validation, or simulation system events exist yet. Run a simulation, forecast, or corridor demo first.",
+                "citations": [],
+                "doc_citations": doc_citations,
+                "workflow_trace": trace,
+            }
+        ev = sys_events[0]
+        answer = (
+            f"Latest recorded {ev['category']} decision from {ev['source_module']} at sim_time {ev['sim_time_s']} s: "
+            f"{ev['explanation']}"
+        )
+        cites = [{"run_id": ev["run_id"], "source": ev["source_module"]}] if ev.get("run_id") and any(r["id"] == ev["run_id"] for r in runs) else []
+        return {**state, "attempts": attempts, "draft": answer, "citations": cites, "doc_citations": doc_citations, "workflow_trace": trace}
+
+    if intent == "report":
+        item = runs[0]
+        m = item["metrics"]
+        comp = results.get("comparison", {})
+        parts = [
+            f"Performance report for run {item['id']} ({item['scenario_id']}, policy {item['policy']}, seed {item['seed']}):",
+            f"Completed {m['completed_vehicles']} vehicles; mean wait {m['mean_vehicle_wait_s']} s; max wait {m['maximum_vehicle_wait_s']} s; mean queue {m['mean_queue_vehicles']} vehicles; max queue {m['maximum_queue_vehicles']} vehicles.",
+        ]
+        if comp.get("paired_count", 0) > 0:
+            parts.append(
+                f"Across {comp['paired_count']} matched seed(s) for {comp['scenario_id']}, {comp['winner']} recorded lower mean wait ({comp['winner_mean_wait_s']:.3f} s)."
+            )
+        citations = [{"run_id": item["id"], "source": "stored experiment metrics", "scenario_id": item["scenario_id"]}]
+        return {**state, "attempts": attempts, "draft": " ".join(parts), "citations": citations, "doc_citations": doc_citations, "workflow_trace": trace}
 
     if intent == "compare":
         if results.get("single_run_only"):

@@ -8,7 +8,7 @@ from collections import defaultdict
 from datetime import datetime, timezone
 from typing import Any
 
-from services.api.db import db
+from services.api.db import db, log_system_event
 from services.simulation.liferoute_sim.single_junction import Scenario, simulate, summarize
 
 
@@ -95,6 +95,15 @@ async def execute_run_background(
                 "UPDATE runs SET status=?, metrics_json=? WHERE id=?",
                 ("completed", json.dumps(metrics), run_id),
             )
+        log_system_event(
+            event_id=f"stream-{run_id[:8]}-done",
+            source_module="stream_worker",
+            category="networking",
+            explanation=f"Completed streamed simulation for policy {policy} with seed {scenario.seed}.",
+            run_id=run_id,
+            sim_time_s=float(scenario.duration_s),
+            evidence={"seed": scenario.seed, "duration_s": scenario.duration_s, **metrics},
+        )
         await stream_hub.publish(
             run_id,
             {"type": "status", "run_id": run_id, "status": "completed", "metrics": metrics},

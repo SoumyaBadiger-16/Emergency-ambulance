@@ -31,6 +31,12 @@ class SearchDocsArgs(BaseModel):
     top_k: int = Field(default=5, ge=1, le=10)
 
 
+class GetSystemEventsArgs(BaseModel):
+    category: str | None = Field(default=None, max_length=32)
+    run_id: str | None = Field(default=None, max_length=128)
+    limit: int = Field(default=10, ge=1, le=50)
+
+
 def get_metrics(args: GetMetricsArgs) -> dict[str, Any]:
     with db() as conn:
         if args.run_id:
@@ -138,9 +144,45 @@ def search_docs(args: SearchDocsArgs) -> list[dict[str, Any]]:
     ]
 
 
+def get_system_events(args: GetSystemEventsArgs) -> dict[str, Any]:
+    clauses: list[str] = []
+    values: list[Any] = []
+    if args.category:
+        clauses.append("category=?")
+        values.append(args.category)
+    if args.run_id:
+        clauses.append("run_id=?")
+        values.append(args.run_id)
+    where = f"WHERE {' AND '.join(clauses)}" if clauses else ""
+    values.append(args.limit)
+    with db() as conn:
+        rows = conn.execute(
+            f"SELECT event_id, run_id, sim_time_s, source_module, category, explanation, evidence_json, created_at "
+            f"FROM system_events {where} ORDER BY id DESC LIMIT ?",
+            values,
+        ).fetchall()
+    return {
+        "count": len(rows),
+        "events": [
+            {
+                "event_id": r["event_id"],
+                "run_id": r["run_id"],
+                "sim_time_s": r["sim_time_s"],
+                "source_module": r["source_module"],
+                "category": r["category"],
+                "explanation": r["explanation"],
+                "evidence": json.loads(r["evidence_json"]),
+                "created_at": r["created_at"],
+            }
+            for r in rows
+        ],
+    }
+
+
 ALLOWED_TOOLS = {
     "get_metrics": (GetMetricsArgs, get_metrics),
     "compare_runs": (CompareRunsArgs, compare_runs),
     "get_event_history": (GetEventHistoryArgs, get_event_history),
     "search_docs": (SearchDocsArgs, search_docs),
+    "get_system_events": (GetSystemEventsArgs, get_system_events),
 }

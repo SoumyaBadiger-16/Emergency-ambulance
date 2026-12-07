@@ -76,11 +76,45 @@ def initialize() -> None:
           section,
           content
         );
+        CREATE TABLE IF NOT EXISTS system_events (
+          id INTEGER PRIMARY KEY AUTOINCREMENT,
+          event_id TEXT NOT NULL,
+          run_id TEXT,
+          sim_time_s REAL NOT NULL,
+          source_module TEXT NOT NULL,
+          category TEXT NOT NULL,
+          explanation TEXT NOT NULL,
+          evidence_json TEXT NOT NULL,
+          created_at TEXT NOT NULL
+        );
         CREATE INDEX IF NOT EXISTS idx_runs_created ON runs(created_at);
         CREATE INDEX IF NOT EXISTS idx_snapshots_run_time ON snapshots(run_id, sim_time_s);
         CREATE INDEX IF NOT EXISTS idx_frames_run_time ON vehicle_frames(run_id, sim_time_s);
         CREATE INDEX IF NOT EXISTS idx_doc_chunks_run ON doc_chunks(run_id);
+        CREATE INDEX IF NOT EXISTS idx_system_events_cat ON system_events(category);
         """)
+
+
+def log_system_event(
+    *,
+    event_id: str,
+    source_module: str,
+    category: str,
+    explanation: str,
+    run_id: str | None = None,
+    sim_time_s: float = 0.0,
+    evidence: dict | None = None,
+) -> None:
+    """Persist a real chronological backend event without manufacturing synthetic logs."""
+    from datetime import datetime, timezone
+
+    now = datetime.now(timezone.utc).isoformat()
+    with db() as conn:
+        conn.execute(
+            "INSERT INTO system_events (event_id, run_id, sim_time_s, source_module, category, explanation, evidence_json, created_at) "
+            "VALUES (?, ?, ?, ?, ?, ?, ?, ?)",
+            (event_id, run_id, sim_time_s, source_module, category, explanation, json.dumps(evidence or {}), now),
+        )
 
 
 def json_value(value: str):

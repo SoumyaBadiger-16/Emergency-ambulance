@@ -1,0 +1,11 @@
+{
+  "name": "synthetic-peak-junction",
+  "label": "DEMO: synthetic peak demand",
+  "duration_s": 1800,
+  "arrival_rate_per_minute": 28,
+  "green_s": 30,
+  "red_s": 30,
+  "service_headway_s": 2.5,
+  "seed": 17
+}
+
